@@ -1,0 +1,6 @@
+[
+ {"title":"Junior Python Backend Engineer","company":"Fictional Northstar Studio","location":"Illustrative · Hyderabad","description":"Required qualifications: Python, FastAPI and SQL. Build REST APIs. Preferred: Docker, Git and deployment.","url":"","synthetic_id":"DEMO-01","source":"Synthetic walkthrough — not a real vacancy"},
+ {"title":"Associate AI Engineer","company":"Fictional Cedar AI","location":"Illustrative · Hyderabad","description":"Required: Python, LLM APIs, RAG and embeddings. Integrate vector databases. Preferred: MCP, FastAPI, AI evaluation and Docker.","url":"","synthetic_id":"DEMO-02","source":"Synthetic walkthrough — not a real vacancy"},
+ {"title":"Junior AI Integration Developer","company":"Fictional Summit Systems","location":"Illustrative · Remote","description":"Required: Python, REST APIs and MCP. Build AI agents. Preferred: LangGraph, observability and AI security.","url":"","synthetic_id":"DEMO-03","source":"Synthetic walkthrough — not a real vacancy"},
+ {"title":"AI Application Developer","company":"Fictional Juniper Labs","location":"Illustrative · Bengaluru","description":"Required: Python, FastAPI, RAG and AI evaluation. Preferred: Docker, deployment, SQL and Git.","url":"","synthetic_id":"DEMO-04","source":"Synthetic walkthrough — not a real vacancy"}
+]
