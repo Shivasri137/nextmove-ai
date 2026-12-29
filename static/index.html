@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152822">
+<title>NextMove | Alumnx career decision studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <a aria-label="NextMove home" href="#" class="brand" id="brand"><span class="brandmark">n<span>↗</span></span><span><b>next<span class="green">move.</span></b><small>ALUMNX AI LABS</small></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-page="studio"><span class="nav-icon">◫</span> Decision Studio</button>
+      <button class="nav" data-page="chat"><span class="nav-icon">◉</span> AI Advisor</button>
+      <button class="nav" data-page="insights"><span class="nav-icon">▥</span> Insights</button>
+      <button class="nav" data-page="quality"><span class="nav-icon">◎</span> Evaluation Lab</button>
+    </nav>
+    <div class="rail-label conversations-label">CONVERSATIONS <button id="new-chat" title="Start a conversation" aria-label="Start a conversation">＋</button></div>
+    <div id="conversation-list" class="conversation-list"></div>
+    <div class="rail-bottom"><div class="connection"><i id="integration-dot"></i><div><b id="integration">Checking integrations</b><small id="integration-detail">Please wait…</small></div></div><button id="reset" class="text-button">Reset decision workspace</button></div>
+  </aside>
+  <main>
+    <header class="top"><div id="breadcrumb">Workspace <span>/</span> <b>Decision Studio</b></div><div class="top-right"><span id="mode" class="pill">Local workspace</span><button id="demo" class="button ghost">Try synthetic walkthrough <span>↗</span></button></div></header>
+    <div id="notification" class="notification" role="status" hidden></div>
+    <section id="studio" class="page">
+      <div class="heading"><div><p class="eyebrow">DECISION STUDIO</p><h1>Your next move,<br class="mobile-only"> backed by evidence.</h1><p class="subtitle">Explore real opportunities, compare practical paths, and test a change before committing.</p></div><button class="button primary" id="resume-cta"><span>↑</span> Upload resume</button></div>
+      <div id="sample-banner" class="banner sample" hidden></div>
+      <div id="studio-empty" class="empty-hero" hidden><div class="empty-content"><span class="badge mint">START HERE</span><h2>One decision.<br>More clarity.</h2><p>Begin with a resume or your skills. NextMove connects your evidence to returned job requirements, course facts and your constraints.</p><div class="inline-actions"><button id="start-demo" class="button primary">Explore fictional walkthrough <span>↗</span></button><button id="start-upload" class="button ghost">Add my resume</button></div><small>Walkthrough uses labeled fictional postings, never fake live jobs.</small></div><div class="hero-visual" aria-hidden="true"><div class="vnode"><span>01</span><div><b>Candidate evidence</b><small>Skills · projects · claims</small></div></div><div class="vline"></div><div class="vnode"><span>02</span><div><b>Opportunity snapshot</b><small>Real requirements · source links</small></div></div><div class="vline"></div><div class="vnode highlight"><span>03</span><div><b>Compare your paths</b><small>Replay budget &amp; time changes</small></div></div></div></div>
+      <div class="studio-grid"><div class="studio-main">
+        <div class="feature-card" id="recommendation"></div>
+        <div class="section-heading"><div><h2>Compare your paths</h2><p>Evaluate trade-offs against your stated constraints.</p></div><span class="pill subtle">Baseline</span></div><div id="paths" class="path-grid"></div>
+        <div class="card simulation"><div class="card-head"><div><div class="eyebrow accent">WHAT-IF REPLAY</div><h2>Change the constraints.</h2><p>Same profile. Same job snapshot. No repeated model or portal call.</p></div><span class="tag mint">Local logic</span></div>
+          <form id="simulation-form" class="scenario-form"><label>Budget (₹)<input id="sim-budget" type="number" min="0" max="10000000" placeholder="Unknown"></label><label>Hours per weekday<input id="sim-hours" type="number" min="0" max="24" step=".5" placeholder="Unknown"></label><label>Saturday project session<select id="sim-saturday"><option value="">Unknown</option><option value="true">Available</option><option value="false">Unavailable</option></select></label><button class="button primary" type="submit">Run what-if <span>↗</span></button></form>
+          <div id="scenario-results"></div>
+        </div>
+        <div class="section-heading"><div><h2>Opportunity evidence</h2><p id="search-status">Search the portal to compare requirements.</p></div><span id="job-count" class="pill subtle">0 postings</span></div>
+        <div class="card search-card"><form id="search-form"><label class="sr-only" for="search-query">Job search</label><input type="search" id="search-query" placeholder="Search role, e.g. Junior AI Engineer" maxlength="150"><button class="button primary" type="submit">Search live jobs</button><button class="button ghost" id="resume-search" type="button">Match resume</button></form><small id="search-help">Alumnx MCP · read-only search · no automatic applications</small></div>
+        <div id="job-list" class="job-list"></div>
+        <div class="section-heading"><div><h2>Priority skills to explore</h2><p>Created from recognized gaps in the top five returned descriptions.</p></div></div><div id="roadmap" class="roadmap"></div>
+      </div><aside class="studio-side">
+        <div class="card constraints"><div class="card-head compact"><div><h2>Baseline constraints</h2><p>Candidate-supplied facts</p></div><span class="small-icon">⚙</span></div><form id="preferences-form">
+          <label>Target role<input id="target" required maxlength="100" value="AI Engineer"></label>
+          <div class="form-grid"><label>Budget (₹)<input type="number" id="budget" min="0" max="10000000" placeholder="Unknown"></label><label>Hours / weekday<input type="number" id="hours" min="0" max="24" step=".5" placeholder="Unknown"></label></div>
+          <label>Years of experience<input type="number" id="experience" min="0" max="60" step=".5" placeholder="Confirm, not inferred"></label>
+          <label>Comfortable programming<select id="programming"><option value="">Unknown</option><option value="true">Yes</option><option value="false">Not yet</option></select></label>
+          <label>Saturday 11 AM–4 PM IST<select id="saturday"><option value="">Unknown</option><option value="true">Available</option><option value="false">Unavailable</option></select></label>
+          <label class="check"><input type="checkbox" id="placement-support"> Prefer placement support when suitable</label><button class="button dark full" type="submit">Save baseline</button>
+        </form></div>
+        <div class="card"><div class="card-head compact"><div><h2>Candidate evidence</h2><p id="profile-note">Add a resume or declare skills.</p></div><span id="skill-count" class="pill subtle">0</span></div><div id="profile-evidence" class="profile-evidence"></div><details class="details"><summary>Declare or replace skills manually</summary><form id="skills-form"><label>Comma-separated skills<input id="skills-input" placeholder="Python, FastAPI, SQL"></label><p class="tiny">Recognized skills only. These remain self-reported claims.</p><button class="button ghost full" type="submit">Save declared skills</button></form></details></div>
+        <div class="card"><div class="card-head compact"><div><h2>Skill concept checks</h2><p>Evidence of understanding, not experience verification.</p></div></div><div id="micro-list"></div></div>
+        <div class="card source-card"><h2>Course facts</h2><p>Constraints use the supplied Alumnx knowledge base.</p><div id="source-list"></div></div>
+      </aside></div>
+    </section>
+    <section id="chat" class="page" hidden>
+      <div class="heading"><div><p class="eyebrow">AI ADVISOR</p><h1>Ask. Explore. Decide.</h1><p class="subtitle">Knowledge-grounded conversation, live job discovery and personalized decision support.</p></div><button class="button ghost" id="chat-new">＋ New conversation</button></div>
+      <div class="chat-grid"><article class="chat-panel card"><div class="chat-head"><div class="assistant-avatar">n↗</div><div><b>NextMove Advisor</b><small id="chat-status">Knowledge &amp; decision assistant</small></div><select id="chat-history-select" aria-label="Open previous conversation" class="history-select"></select><button class="icon-button" aria-label="Delete current conversation" id="delete-chat">Delete</button></div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div><div class="compose"><form id="chat-form"><button type="button" id="chat-upload" class="button ghost attach" title="Upload resume">↑</button><label class="sr-only" for="question">Ask a question</label><textarea id="question" required maxlength="2500" rows="1" placeholder="Ask about Alumnx, find jobs, or try a what-if…"></textarea><button class="button primary" type="submit">Send ↗</button></form><p class="tiny">Sources and job links are evidence, not guarantees. Avoid sharing private information.</p></div></article><aside class="chat-side"><div class="card"><h2>Try asking</h2><div class="prompt-list"><button data-prompt="What are the Accelerator fees and placement support?">Compare fees and placement support <span>↗</span></button><button data-prompt="What is the Saturday schedule?">Check course scheduling <span>↗</span></button><button data-prompt="Find junior Python Developer jobs">Find live Python jobs <span>↗</span></button><button data-prompt="What if my budget is ₹25,000 and I have 5 hours per day?">Run a what-if scenario <span>↗</span></button><button data-prompt="What is my next move?">Explain my decision <span>↗</span></button></div></div><div class="card"><h2>Decision context</h2><div id="chat-context"></div><button data-page="studio" class="button ghost full">Open Decision Studio ↗</button></div><div class="card"><h2>Conversation usage</h2><div id="chat-usage"></div></div></aside></div>
+    </section>
+    <section id="insights" class="page" hidden><div class="heading"><div><p class="eyebrow">INTELLIGENCE</p><h1>Measure the experience.</h1><p class="subtitle">Workspace-scoped metrics, sentiment, knowledge gaps and sampled job evidence.</p></div><button id="refresh-insights" class="button ghost">↻ Refresh</button></div><div id="metrics" class="metrics-grid"></div><div class="insights-grid"><div class="card"><h2>Question categories</h2><p>What users asked in this workspace.</p><div id="categories"></div></div><div class="card"><h2>Human vs AI sentiment</h2><p>Explicit feedback supersedes inferred sentiment.</p><div id="sentiment"></div></div></div><div class="card"><h2>MarketSignal · retrieved job sample</h2><p id="market-label"></p><div id="market"></div></div><div class="insights-grid"><div class="card"><h2>Unanswered questions</h2><p>Review candidates for knowledge-base improvement. No auto-publishing.</p><div id="gaps"></div></div><div class="card"><h2>Workspace activity</h2><p>Auditable operations, including zero-model-cost replays.</p><div id="events"></div></div></div><div class="card"><h2>Stage-level token &amp; cost breakdown</h2><p>Provider-reported usage; missing prices and unavailable stages are visible.</p><div id="stage-table" class="table-scroll"></div></div><div class="card"><h2>Conversation-level analytics</h2><div id="conv-table" class="table-scroll"></div></div></section>
+    <section id="quality" class="page" hidden><div class="heading"><div><p class="eyebrow">EVALUATION LAB</p><h1>Evidence, not promises.</h1><p class="subtitle">Repeatable offline evaluation results, known limitations and live acceptance criteria.</p></div><button id="refresh-quality" class="button ghost">↻ Refresh report</button></div><div id="quality-summary"></div><div id="quality-details"></div></section>
+    <footer class="footer"><span>NextMove · FDE Talent Hunt prototype</span><span>Candidate assistance only · No automated hiring or application</span></footer>
+  </main>
+</div>
+<dialog id="upload-dialog"><form id="upload-form"><div class="dialog-head"><div><p class="eyebrow">CANDIDATE EVIDENCE</p><h2>Upload a resume</h2></div><button type="button" id="close-upload" class="icon-button" aria-label="Close">✕</button></div><p>Use only your own resume or a fictional one. Text-based PDF or DOCX, up to 5 MB. The service retains short professional evidence excerpts, not the original file. A skill summary may be sent to the read-only Alumnx Jobs tool.</p><label>Choose file<input type="file" id="resume-file" accept=".pdf,.docx" required></label><label class="check"><input id="consent" type="checkbox" required>I consent to processing my own or synthetic resume, retaining short excerpts, and search with a professional skill summary.</label><div class="inline-actions"><button class="button primary" type="submit">Analyze &amp; find jobs</button><button class="button ghost" type="button" id="cancel-upload">Cancel</button></div></form></dialog>
+<dialog id="check-dialog"><form id="check-form"><div class="dialog-head"><div><p class="eyebrow">CONCEPT CHECK</p><h2 id="check-title"></h2></div><button type="button" id="close-check" class="icon-button" aria-label="Close">✕</button></div><p id="check-question"></p><div id="check-options"></div><div id="check-feedback" aria-live="polite"></div><button class="button primary" type="submit" id="check-submit">Check answer</button></form></dialog>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
