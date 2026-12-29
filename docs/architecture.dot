@@ -1,0 +1,38 @@
+digraph NextMove {
+  graph [rankdir=TB, bgcolor="#F7FAF8", pad="0.35", nodesep="0.38", ranksep="0.46", splines=ortho, fontname="DejaVu Sans", labelloc=t, labeljust=l, label=<<FONT POINT-SIZE="24" COLOR="#183C32"><B>NEXTMOVE</B>  ·  Alumnx career decision agent</FONT><BR/><FONT POINT-SIZE="12" COLOR="#48675D">Proposed architecture  |  Shivasri  |  FDE Talent Hunt</FONT>>];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9EBDB0", penwidth=1.35, fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13", fontcolor="#173A30"];
+  edge [color="#77968C", arrowsize=0.7, penwidth=1.35, fontname="DejaVu Sans", fontsize=10, fontcolor="#48675D"];
+  browser [fillcolor="#173A30",color="#173A30",fontcolor="#FFFFFF",label=<<B>Web application</B><BR/><FONT POINT-SIZE="10">AI Advisor · Decision Studio · Insights · Evaluation</FONT>>];
+  router [fillcolor="#D9EFE4",label=<<B>FastAPI request router</B><BR/><FONT POINT-SIZE="10">Session + validation + quota · load bounded history</FONT>>];
+  browser -> router;
+  subgraph cluster_paths {
+    label=" "; color="#CFDED7"; style="rounded,dashed"; penwidth=1;
+    kb [label=<<B>Knowledge path</B><BR/><FONT POINT-SIZE="10">Lexical retrieval + fact routes</FONT>>];
+    resume [label=<<B>Resume / keyword path</B><BR/><FONT POINT-SIZE="10">Validate · redact · extract claims</FONT>>];
+    replay [fillcolor="#D9EFE4",label=<<B>Decision path</B><BR/><FONT POINT-SIZE="10">Candidate-confirmed constraints</FONT>>];
+    {rank=same;kb;resume;replay;}
+    gemini [label=<<B>Gemini (server-side)</B><BR/><FONT POINT-SIZE="10">Structured claims · exact quote gate<BR/>Separate entailment judgment</FONT>>];
+    mcp [label=<<B>Alumnx Jobs MCP (read-only)</B><BR/><FONT POINT-SIZE="10">Keyword / resume tool discovery<BR/>Never post_job</FONT>>];
+    engine [fillcolor="#D9EFE4",label=<<B>Deterministic decision engine</B><BR/><FONT POINT-SIZE="10">Budget · time · experience · Saturday<BR/>What-if replay with unchanged snapshot</FONT>>];
+    kb -> gemini; resume -> mcp; replay -> engine;
+    answer [label=<<B>Evidence-grounded answer</B><BR/><FONT POINT-SIZE="10">Source receipt or abstain</FONT>>];
+    ledger [label=<<B>Opportunity evidence ledger</B><BR/><FONT POINT-SIZE="10">Returned links · ranked claims/gaps</FONT>>];
+    compare [fillcolor="#D9EFE4",label=<<B>Alternative paths + comparison</B><BR/><FONT POINT-SIZE="10">Course constraints · gap roadmap<BR/>Explicit commit / discard</FONT>>];
+    gemini -> answer; mcp -> ledger; engine -> compare;
+    {rank=same;gemini;mcp;engine;}
+    {rank=same;answer;ledger;compare;}
+    ledger -> engine [constraint=false,color="#3A9470",style=dashed];
+  }
+  router -> kb; router -> resume; router -> replay;
+  facts [shape=note,label=<<B>Supplied KB</B><BR/><FONT POINT-SIZE="10">20 sourced topic passages<BR/>Listed course facts</FONT>>,fillcolor="#F0F5F2"];
+  facts -> kb [style=dashed]; facts -> engine [style=dashed,constraint=false];
+  {rank=same;facts;router;}
+  record [fillcolor="#173A30",color="#173A30",fontcolor="#FFFFFF",label=<<B>Response + receipts + stage events</B><BR/><FONT POINT-SIZE="10">Gemini token metadata &amp; estimated cost · human or inferred sentiment</FONT>>];
+  answer -> record;ledger -> record;compare -> record;
+  db [shape=cylinder,fillcolor="#E7F2EC",label=<<B>SQLite</B><BR/><FONT POINT-SIZE="10">Session-scoped conversations, profile,<BR/>snapshot, revisions and feedback</FONT>>];
+  dash [label=<<B>Insights &amp; Evaluation Lab</B><BR/><FONT POINT-SIZE="10">Category counts · usage · gaps<BR/>Offline retrieval and decision regression results</FONT>>];
+  record -> db; db -> dash;
+  {rank=same;db;dash;}
+  results [shape=plaintext,label=<<FONT POINT-SIZE="10" COLOR="#48675D">Private environment credentials • Raw resumes not retained • Labeled synthetic walkthrough when offline</FONT>>];
+  dash -> results[style=invis];db -> results[style=invis];
+}
