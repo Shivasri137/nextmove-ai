@@ -1,0 +1,38 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_bad_budget (test_nextmove.ApiTest.test_bad_budget) ... ok
+test_chat_simulation (test_nextmove.ApiTest.test_chat_simulation) ... ok
+test_concept_check (test_nextmove.ApiTest.test_concept_check) ... ok
+test_cookie_and_cache (test_nextmove.ApiTest.test_cookie_and_cache) ... ok
+test_counterfactual_uncommitted_and_commit (test_nextmove.ApiTest.test_counterfactual_uncommitted_and_commit) ... ok
+test_delete_conversation (test_nextmove.ApiTest.test_delete_conversation) ... ok
+test_demo_is_fictional (test_nextmove.ApiTest.test_demo_is_fictional) ... ok
+test_disallow_post_tool (test_nextmove.ApiTest.test_disallow_post_tool) ... ok
+test_discard (test_nextmove.ApiTest.test_discard) ... ok
+test_docx_resume (test_nextmove.ApiTest.test_docx_resume) ... ok
+test_explicit_week_route (test_nextmove.ApiTest.test_explicit_week_route) ... ok
+test_fee_followup_context (test_nextmove.ApiTest.test_fee_followup_context) ... ok
+test_feedback_human_overrides_ai (test_nextmove.ApiTest.test_feedback_human_overrides_ai) ... ok
+test_gemini_mock_entailment_pass_and_usage (test_nextmove.ApiTest.test_gemini_mock_entailment_pass_and_usage) ... ok
+test_home_static_pages (test_nextmove.ApiTest.test_home_static_pages) ... ok
+test_injection (test_nextmove.ApiTest.test_injection) ... ok
+test_invalid_upload (test_nextmove.ApiTest.test_invalid_upload) ... ok
+test_keyword_unavailable_no_fake_jobs (test_nextmove.ApiTest.test_keyword_unavailable_no_fake_jobs) ... ok
+test_manual_clears_fictional_jobs (test_nextmove.ApiTest.test_manual_clears_fictional_jobs) ... ok
+test_mcp_dedup_and_unsafe_url (test_nextmove.ApiTest.test_mcp_dedup_and_unsafe_url) ... ok
+test_mcp_schema_mapping (test_nextmove.ApiTest.test_mcp_schema_mapping) ... ok
+test_mocked_bad_entailment (test_nextmove.ApiTest.test_mocked_bad_entailment) ... ok
+test_mocked_keyword_and_resume_search (test_nextmove.ApiTest.test_mocked_keyword_and_resume_search) ... ok
+test_optimistic_storage (test_nextmove.ApiTest.test_optimistic_storage) ... ok
+test_pdf_resume (test_nextmove.ApiTest.test_pdf_resume) ... ok
+test_profile_reset (test_nextmove.ApiTest.test_profile_reset) ... ok
+test_resume_without_consent (test_nextmove.ApiTest.test_resume_without_consent) ... ok
+test_session_isolation (test_nextmove.ApiTest.test_session_isolation) ... ok
+test_unknown_and_gaps (test_nextmove.ApiTest.test_unknown_and_gaps) ... ok
+test_usage_math (test_nextmove.ApiTest.test_usage_math) ... ok
+test_workspace_initial (test_nextmove.ApiTest.test_workspace_initial) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.404s
+
+OK

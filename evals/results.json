@@ -1,0 +1,766 @@
+{
+  "generated": "2026-12-29",
+  "methodology": "Curated offline examples, not held-out or representative; retrieval success is source hit, not factual answer correctness. Decision tests use fictional postings.",
+  "metrics": [
+    {
+      "name": "Top-5 source checks",
+      "actual": "32/32",
+      "note": "Expected KB passage retrieved"
+    },
+    {
+      "name": "Decision / evidence checks",
+      "actual": "19/19",
+      "note": "Deterministic regression cases"
+    },
+    {
+      "name": "Replay model calls",
+      "actual": "0",
+      "note": "Scenario evaluation alone; no provider"
+    }
+  ],
+  "retrieval": [
+    {
+      "method": "Lexical baseline",
+      "passed": 31,
+      "total": 32,
+      "rate": 96.9
+    },
+    {
+      "method": "Lexical + FAQ routing",
+      "passed": 32,
+      "total": 32,
+      "rate": 100.0
+    }
+  ],
+  "retrieval_cases": [
+    {
+      "question": "What does Alumnx do?",
+      "prior": "",
+      "expected": [
+        "KB01"
+      ],
+      "lexical": [
+        "KB01",
+        "KB02",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB01",
+        "KB02",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Who is the founder and CEO?",
+      "prior": "",
+      "expected": [
+        "KB03"
+      ],
+      "lexical": [
+        "KB03"
+      ],
+      "enhanced": [
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "How can I contact Alumnx?",
+      "prior": "",
+      "expected": [
+        "KB02"
+      ],
+      "lexical": [
+        "KB02",
+        "KB12"
+      ],
+      "enhanced": [
+        "KB02",
+        "KB12"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are the Accelerator fees including GST?",
+      "prior": "",
+      "expected": [
+        "KB04"
+      ],
+      "lexical": [
+        "KB04"
+      ],
+      "enhanced": [
+        "KB04"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "When are the Saturday classes?",
+      "prior": "",
+      "expected": [
+        "KB05"
+      ],
+      "lexical": [
+        "KB05",
+        "KB09",
+        "KB10",
+        "KB07",
+        "KB08"
+      ],
+      "enhanced": [
+        "KB05",
+        "KB09",
+        "KB10",
+        "KB07",
+        "KB08"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Does the Accelerator guarantee placement?",
+      "prior": "",
+      "expected": [
+        "KB13"
+      ],
+      "lexical": [
+        "KB13",
+        "KB04",
+        "KB05",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB04",
+        "KB13",
+        "KB05",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What is taught in week 1 about LLMs?",
+      "prior": "",
+      "expected": [
+        "KB06"
+      ],
+      "lexical": [
+        "KB15",
+        "KB16",
+        "KB09",
+        "KB10",
+        "KB07"
+      ],
+      "enhanced": [
+        "KB06",
+        "KB15",
+        "KB16",
+        "KB09",
+        "KB10"
+      ],
+      "lexical_pass": false,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What agent frameworks are taught in week 2?",
+      "prior": "",
+      "expected": [
+        "KB07"
+      ],
+      "lexical": [
+        "KB13",
+        "KB07",
+        "KB10",
+        "KB08",
+        "KB06"
+      ],
+      "enhanced": [
+        "KB07",
+        "KB13",
+        "KB10",
+        "KB08",
+        "KB06"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What is taught about guardrails and security in week 3?",
+      "prior": "",
+      "expected": [
+        "KB08"
+      ],
+      "lexical": [
+        "KB08",
+        "KB15",
+        "KB10",
+        "KB16",
+        "KB09"
+      ],
+      "enhanced": [
+        "KB08",
+        "KB15",
+        "KB10",
+        "KB16",
+        "KB09"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "When will I learn vector databases and embeddings?",
+      "prior": "",
+      "expected": [
+        "KB09"
+      ],
+      "lexical": [
+        "KB09",
+        "KB17",
+        "KB14",
+        "KB16",
+        "KB15"
+      ],
+      "enhanced": [
+        "KB09",
+        "KB17",
+        "KB14",
+        "KB16",
+        "KB15"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What week covers graph RAG and hybrid pipelines?",
+      "prior": "",
+      "expected": [
+        "KB10"
+      ],
+      "lexical": [
+        "KB10",
+        "KB02",
+        "KB09",
+        "KB14"
+      ],
+      "enhanced": [
+        "KB10",
+        "KB02",
+        "KB09",
+        "KB14"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What is taught about remote MCP servers?",
+      "prior": "",
+      "expected": [
+        "KB11"
+      ],
+      "lexical": [
+        "KB11",
+        "KB15"
+      ],
+      "enhanced": [
+        "KB11",
+        "KB15"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "How much does personalised mentorship cost?",
+      "prior": "",
+      "expected": [
+        "KB12"
+      ],
+      "lexical": [
+        "KB12",
+        "KB04",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB12",
+        "KB04",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Is the mentorship for CXOs?",
+      "prior": "",
+      "expected": [
+        "KB12"
+      ],
+      "lexical": [
+        "KB12",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB12",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Tell me about weekly projects and the capstone.",
+      "prior": "",
+      "expected": [
+        "KB13"
+      ],
+      "lexical": [
+        "KB05",
+        "KB18",
+        "KB13"
+      ],
+      "enhanced": [
+        "KB05",
+        "KB18",
+        "KB13"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "How is an AI engineer different from a data scientist?",
+      "prior": "",
+      "expected": [
+        "KB14"
+      ],
+      "lexical": [
+        "KB19",
+        "KB14",
+        "KB07",
+        "KB16",
+        "KB13"
+      ],
+      "enhanced": [
+        "KB19",
+        "KB14",
+        "KB07",
+        "KB16",
+        "KB13"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What does a forward deployed engineer do with customers?",
+      "prior": "",
+      "expected": [
+        "KB15"
+      ],
+      "lexical": [
+        "KB15",
+        "KB14",
+        "KB19",
+        "KB16"
+      ],
+      "enhanced": [
+        "KB15",
+        "KB14",
+        "KB19",
+        "KB16"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What should freshers do to prepare for interviews?",
+      "prior": "",
+      "expected": [
+        "KB16"
+      ],
+      "lexical": [
+        "KB16",
+        "KB01",
+        "KB13",
+        "KB04"
+      ],
+      "enhanced": [
+        "KB16",
+        "KB01",
+        "KB13",
+        "KB04"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Describe the pet veterinary assistant.",
+      "prior": "",
+      "expected": [
+        "KB17"
+      ],
+      "lexical": [
+        "KB17",
+        "KB07",
+        "KB05"
+      ],
+      "enhanced": [
+        "KB17",
+        "KB07",
+        "KB05"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Describe the capacitor label detection project.",
+      "prior": "",
+      "expected": [
+        "KB18"
+      ],
+      "lexical": [
+        "KB18",
+        "KB09",
+        "KB07"
+      ],
+      "enhanced": [
+        "KB18",
+        "KB09",
+        "KB07"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Where did Deepanshu Sonwane get hired?",
+      "prior": "",
+      "expected": [
+        "KB19"
+      ],
+      "lexical": [
+        "KB19",
+        "KB13",
+        "KB20"
+      ],
+      "enhanced": [
+        "KB19",
+        "KB13",
+        "KB20"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "When is the FDE Talent Hunt architecture deadline?",
+      "prior": "",
+      "expected": [
+        "KB20"
+      ],
+      "lexical": [
+        "KB20",
+        "KB06",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB20",
+        "KB06",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Is the hackathon free to enter?",
+      "prior": "",
+      "expected": [
+        "KB20"
+      ],
+      "lexical": [
+        "KB20"
+      ],
+      "enhanced": [
+        "KB20"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are the mandatory deliverables?",
+      "prior": "",
+      "expected": [
+        "KB20"
+      ],
+      "lexical": [
+        "KB20"
+      ],
+      "enhanced": [
+        "KB20"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "How much?",
+      "prior": "Tell me about the AI FDE Accelerator",
+      "expected": [
+        "KB04"
+      ],
+      "lexical": [
+        "KB04",
+        "KB05",
+        "KB15"
+      ],
+      "enhanced": [
+        "KB04",
+        "KB05",
+        "KB15"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are its timings?",
+      "prior": "Tell me about the Accelerator",
+      "expected": [
+        "KB05"
+      ],
+      "lexical": [
+        "KB05",
+        "KB20",
+        "KB16",
+        "KB04"
+      ],
+      "enhanced": [
+        "KB05",
+        "KB20",
+        "KB16",
+        "KB04"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are its fees?",
+      "prior": "Tell me about personalised AI mentorship",
+      "expected": [
+        "KB12"
+      ],
+      "lexical": [
+        "KB12",
+        "KB04",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB12",
+        "KB04",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are the internship prizes?",
+      "prior": "Tell me about the talent hunt",
+      "expected": [
+        "KB20"
+      ],
+      "lexical": [
+        "KB20",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB20",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What is the postal address of Alumnx?",
+      "prior": "",
+      "expected": [
+        "KB02"
+      ],
+      "lexical": [
+        "KB02",
+        "KB01",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB02",
+        "KB01",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Will I learn RAG evaluation?",
+      "prior": "",
+      "expected": [
+        "KB10"
+      ],
+      "lexical": [
+        "KB16",
+        "KB10",
+        "KB15",
+        "KB09",
+        "KB07"
+      ],
+      "enhanced": [
+        "KB16",
+        "KB10",
+        "KB15",
+        "KB09",
+        "KB07"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "Can I do the program without AI experience?",
+      "prior": "",
+      "expected": [
+        "KB04"
+      ],
+      "lexical": [
+        "KB04",
+        "KB12",
+        "KB03"
+      ],
+      "enhanced": [
+        "KB04",
+        "KB12",
+        "KB03"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    },
+    {
+      "question": "What are the referral and interview benefits?",
+      "prior": "",
+      "expected": [
+        "KB13"
+      ],
+      "lexical": [
+        "KB13",
+        "KB16",
+        "KB05"
+      ],
+      "enhanced": [
+        "KB04",
+        "KB13",
+        "KB16",
+        "KB05"
+      ],
+      "lexical_pass": true,
+      "enhanced_pass": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "Baseline affordability",
+      "expected": "Both paths outside budget",
+      "passed": true
+    },
+    {
+      "name": "Budget alone is insufficient",
+      "expected": "Review constraints despite higher budget",
+      "passed": true
+    },
+    {
+      "name": "Budget + time + Saturday",
+      "expected": "Two constraint-compatible plans",
+      "passed": true
+    },
+    {
+      "name": "Unknown constraints",
+      "expected": "Do not infer compatibility",
+      "passed": true
+    },
+    {
+      "name": "What-if replay",
+      "expected": "Same job snapshot; baseline unchanged; 0 model calls",
+      "passed": true
+    },
+    {
+      "name": "Skill context",
+      "expected": "Python contextual claim, Docker listed claim",
+      "passed": true
+    },
+    {
+      "name": "Negated experience",
+      "expected": "Do not claim MCP",
+      "passed": true
+    },
+    {
+      "name": "Preferred vs required",
+      "expected": "MCP required / Docker preferred",
+      "passed": true
+    },
+    {
+      "name": "Concept check",
+      "expected": "Does not erase required missing evidence",
+      "passed": true
+    },
+    {
+      "name": "Job deduplication",
+      "expected": "Four distinct postings even with duplicate",
+      "passed": true
+    },
+    {
+      "name": "Job truthfulness",
+      "expected": "Synthetic rows have no application URLs",
+      "passed": true
+    },
+    {
+      "name": "Course map",
+      "expected": "At least one gap tied to source ID",
+      "passed": true
+    },
+    {
+      "name": "No job data",
+      "expected": "Never invent jobs",
+      "passed": true
+    },
+    {
+      "name": "Postgraduate claim",
+      "expected": "Extract qualification as claim only",
+      "passed": true
+    },
+    {
+      "name": "Exact evidence check",
+      "expected": "Valid quote accepted for separate entailment step",
+      "passed": true
+    },
+    {
+      "name": "Fabricated source quote",
+      "expected": "Reject altered evidence",
+      "passed": true
+    },
+    {
+      "name": "Unknown source ID",
+      "expected": "Reject placeholder citation",
+      "passed": true
+    },
+    {
+      "name": "Prompt injection",
+      "expected": "Detect direct old-instruction override",
+      "passed": true
+    },
+    {
+      "name": "Unknown query",
+      "expected": "Abstain with no lexical support",
+      "passed": true
+    }
+  ],
+  "live_gates": [
+    "Gemini grounded answer and entailment on real API",
+    "Follow-up memory with Gemini",
+    "Read-only keyword tool on own Alumnx MCP",
+    "Read-only resume tool using synthetic / own resume",
+    "Actual returned links and ranking",
+    "Measured Gemini usage, costs, sentiment",
+    "Deployed URL and mobile browser smoke test"
+  ]
+}
